@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Spotify → Deezer Bot Copy
 // @namespace    https://github.com/jes1per/spotify-deezer-bot-copy
-// @version      2.0.0
+// @version      2.0.1
 // @description  Add "Copy to Deezer bot" to Spotify track menus and copy a ready-to-send Telegram command.
 // @author       jes1per
 // @match        https://open.spotify.com/*
@@ -77,6 +77,14 @@
     return makeTrack(titleLink.textContent, artists);
   }
 
+  function trackFromQueueRow(row) {
+    const titleEl = row.querySelector('[data-encore-id="listRowTitle"]');
+    const subtitle = row.querySelector('[data-encore-id="listRowSubtitle"]');
+    if (!titleEl || !subtitle) return null;
+
+    return makeTrack(titleEl.textContent, artistsIn(subtitle));
+  }
+
   function trackFromPlayer(widget) {
     const titleEl =
       widget.querySelector('[data-testid="context-item-info-title"]') ||
@@ -109,6 +117,11 @@
 
     const row = target.closest('[data-testid="tracklist-row"]');
     if (row) return trackFromRow(row);
+
+    const queueRow =
+      target.closest('[data-encore-id="listRow"]') ||
+      target.closest('[role="row"]')?.querySelector('[data-encore-id="listRow"]');
+    if (queueRow) return trackFromQueueRow(queueRow);
 
     const widget = target.closest(
       '[data-testid="now-playing-widget-v2"], [data-testid="now-playing-widget"], [data-testid="now-playing-bar"]'

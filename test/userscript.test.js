@@ -32,6 +32,21 @@ function trackRow({ id = 'track', title, artists = [], withArtists = true }) {
   `;
 }
 
+function queueRow(title, artists = []) {
+  const artistLinks = artists
+    .map((artist) => `<a href="/artist/${encodeURIComponent(artist)}">${artist}</a>`)
+    .join(', ');
+  return `
+    <li role="row" aria-level="1" draggable="true">
+      <div data-encore-id="listRow" role="group">
+        <p data-encore-id="listRowTitle"><span>${title}</span></p>
+        <p data-encore-id="listRowSubtitle"><span>${artistLinks}</span></p>
+        <button type="button" data-testid="more-button" aria-label="More options for ${title}">…</button>
+      </div>
+    </li>
+  `;
+}
+
 function nativeItems(labels = ['Add to queue', 'View credits', 'Open in Desktop app']) {
   return labels
     .map(
@@ -236,6 +251,34 @@ test('keyboard navigation reaches the custom item and returns to native items', 
     new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
   );
   assert.equal(document.activeElement, items[0]);
+});
+
+test('queue rows use listRow title and subtitle metadata', async (t) => {
+  const { document, window, copies } = setup(
+    t,
+    queueRow('Daddy Issues', ['The Neighbourhood'])
+  );
+
+  click(document.querySelector('[data-testid="more-button"]'), window);
+  let host = await openMenu(document, 'Daddy IssuesThe Neighbourhood');
+  assert.equal(actionItems(document).length, 1);
+  click(actionItems(document)[0], window);
+  await tick();
+
+  host.remove();
+  await tick();
+  document
+    .querySelector('[data-encore-id="listRowTitle"]')
+    .dispatchEvent(new window.MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+  host = await openMenu(document, 'Daddy IssuesThe Neighbourhood');
+
+  assert.equal(actionItems(document).length, 1);
+  click(actionItems(document)[0], window);
+  await tick();
+  assert.deepEqual(copies, [
+    '@DeezerMusicBot Daddy Issues The Neighbourhood',
+    '@DeezerMusicBot Daddy Issues The Neighbourhood',
+  ]);
 });
 
 test('the player and track page menus resolve their track without row text', async (t) => {
