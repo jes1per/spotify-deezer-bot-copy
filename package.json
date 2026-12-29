@@ -1,0 +1,12 @@
+{
+  "name": "spotify-deezer-bot-copy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Tests for the Spotify to Deezer Bot Copy userscript",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "22.1.0"
+  }
+}

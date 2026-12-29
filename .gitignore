@@ -1,0 +1,5 @@
+node_modules/
+npm-debug.log*
+
+# Local Spotify page capture used only as a reference. Never publish it.
+/SpotifySourceCode.html
