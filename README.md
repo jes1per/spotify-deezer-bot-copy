@@ -7,7 +7,7 @@ A Tampermonkey userscript that adds **Copy to Deezer bot** to Spotify's track me
 ```
 
 > [!WARNING]
-> **AI-written code — use at your own risk.** The userscript, tests, and documentation in this project were written by AI and may contain bugs, security issues, or unexpected behavior. Review the source and permissions before installing or updating, and use it at your own risk. This project is not affiliated with Spotify, Deezer, Telegram, or Tampermonkey.
+> **AI-written code — use at your own risk.** The userscript and documentation in this project were written by AI and may contain bugs, security issues, or unexpected behavior. Review the source and permissions before installing or updating, and use it at your own risk. This project is not affiliated with Spotify, Deezer, Telegram, or Tampermonkey.
 
 ## Install
 
